@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Search Relevance Debugger</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="workspace" aria-label="Search workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Search Relevance Platform</p>
+            <h1>Domain Search Debugger</h1>
+          </div>
+          <button id="evaluateBtn" class="iconButton" type="button" title="Run evaluation" aria-label="Run evaluation">
+            E
+          </button>
+        </header>
+
+        <form id="searchForm" class="searchPanel">
+          <label class="queryBox">
+            <span>Query</span>
+            <input
+              id="queryInput"
+              name="query"
+              value="legal document ranking bm25 reranking"
+              autocomplete="off"
+            />
+          </label>
+
+          <div class="controls">
+            <fieldset class="segmented" aria-label="Ranking strategy">
+              <label><input type="radio" name="strategy" value="keyword" /> <span>Keyword</span></label>
+              <label><input type="radio" name="strategy" value="dense" /> <span>Dense</span></label>
+              <label><input type="radio" name="strategy" value="hybrid" /> <span>Hybrid</span></label>
+              <label><input type="radio" name="strategy" value="reranked" checked /> <span>Reranked</span></label>
+            </fieldset>
+
+            <label class="selectWrap">
+              <span>Category</span>
+              <select id="categoryFilter">
+                <option value="">Any</option>
+              </select>
+            </label>
+
+            <label class="selectWrap">
+              <span>Limit</span>
+              <input id="limitInput" type="number" min="1" max="20" value="8" />
+            </label>
+
+            <button class="primaryButton" type="submit">Search</button>
+            <button id="compareBtn" class="secondaryButton" type="button">Compare</button>
+          </div>
+        </form>
+
+        <section class="metricsStrip" id="metricsStrip" aria-live="polite"></section>
+
+        <section class="resultsArea">
+          <div class="resultHeader">
+            <span id="resultCount">0 candidates</span>
+            <span id="strategyLabel">reranked</span>
+          </div>
+          <div id="resultsList" class="resultsList" aria-live="polite"></div>
+        </section>
+      </section>
+
+      <aside class="debugRail" aria-label="Debug details">
+        <section class="panel">
+          <h2>Facets</h2>
+          <div id="facetList" class="facetList"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Suggestions</h2>
+          <div id="suggestionsList" class="suggestionsList"></div>
+        </section>
+
+        <section class="panel">
+          <h2>Strategy Compare</h2>
+          <div id="compareList" class="compareList"></div>
+        </section>
+      </aside>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
