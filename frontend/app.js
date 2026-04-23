@@ -1,4 +1,5 @@
-const API_BASE = "http://127.0.0.1:8000";
+const configuredApiBase = new URLSearchParams(window.location.search).get("api");
+const API_BASE = configuredApiBase || "http://127.0.0.1:8000";
 const strategies = ["keyword", "dense", "hybrid", "reranked"];
 
 const form = document.querySelector("#searchForm");
