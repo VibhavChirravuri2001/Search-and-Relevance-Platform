@@ -1,6 +1,13 @@
 from __future__ import annotations
 
 from backend.app.core.corpus import load_default_corpus
+from backend.app.core.evaluation import (
+    default_judgments_path,
+    default_query_cases_path,
+    evaluate_search,
+    load_query_cases,
+    load_relevance_judgments,
+)
 from backend.app.core.models import (
     Document,
     ResultExplanation,
@@ -37,6 +44,11 @@ class SearchService:
 
     def facets(self, filters: SearchFilters | None = None) -> dict[str, dict[str, int]]:
         return self.engine.facets(filters)
+
+    def evaluate(self, *, strategy: str = "reranked", k: int = 10) -> dict:
+        query_cases = load_query_cases(default_query_cases_path())
+        judgments = load_relevance_judgments(default_judgments_path())
+        return evaluate_search(self.engine, query_cases, judgments, strategy=strategy, k=k)
 
 
 def serialize_search_response(response: SearchResponse) -> dict:

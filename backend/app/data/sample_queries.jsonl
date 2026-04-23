@@ -1,0 +1,6 @@
+{"id":"q1","query":"legal document ranking bm25 reranking"}
+{"id":"q2","query":"find similar support incidents without exact wording"}
+{"id":"q3","query":"airline baggage loyalty policy filters","category":"policy-doc"}
+{"id":"q4","query":"ranking regression ndcg mrr evaluation"}
+{"id":"q5","query":"relevance debugging matched terms semantic scores"}
+{"id":"q6","query":"course lecture notes semantic discovery"}

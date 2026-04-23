@@ -57,6 +57,13 @@ class FacetsResponseOut(BaseModel):
     facets: dict[str, dict[str, int]]
 
 
+class EvaluationResponseOut(BaseModel):
+    strategy: str
+    k: int
+    metrics: dict[str, float]
+    queries: list[dict[str, Any]]
+
+
 class HealthResponseOut(BaseModel):
     status: str = "ok"
     documents: int = Field(ge=0)

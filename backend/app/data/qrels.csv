@@ -1,0 +1,13 @@
+query_id,document_id,relevance
+q1,paper-001,3
+q1,paper-012,1
+q2,paper-002,3
+q2,paper-009,1
+q3,paper-003,3
+q3,paper-012,2
+q4,paper-004,3
+q4,paper-009,1
+q5,paper-009,3
+q5,paper-004,1
+q6,paper-010,3
+q6,paper-008,1

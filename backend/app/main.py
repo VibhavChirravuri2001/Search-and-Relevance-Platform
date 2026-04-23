@@ -5,7 +5,13 @@ from datetime import date
 from fastapi import FastAPI, HTTPException, Query
 from fastapi.middleware.cors import CORSMiddleware
 
-from backend.app.api.schemas import FacetsResponseOut, HealthResponseOut, SearchResponseOut, SuggestResponseOut
+from backend.app.api.schemas import (
+    EvaluationResponseOut,
+    FacetsResponseOut,
+    HealthResponseOut,
+    SearchResponseOut,
+    SuggestResponseOut,
+)
 from backend.app.core.models import SearchFilters
 from backend.app.services.search_service import SearchService
 
@@ -68,3 +74,14 @@ def facets(
 ) -> dict:
     filters = SearchFilters(category=category, source=source, after=after, before=before, tags=tuple(tag))
     return {"facets": service.facets(filters)}
+
+
+@app.get("/evaluate", response_model=EvaluationResponseOut)
+def evaluate(
+    strategy: str = Query("reranked", pattern="^(keyword|dense|hybrid|reranked)$"),
+    k: int = Query(10, ge=1, le=50),
+) -> dict:
+    try:
+        return service.evaluate(strategy=strategy, k=k)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
